@@ -4,6 +4,8 @@ import './index.css'
 import App from './App.jsx'
 import { BrowserRouter, Routes, Route } from 'react-router'
 import PostDetail from './components/PostDetail.jsx'
+import './scss/styles.scss'
+import * as bootstrap from 'bootstrap'
 
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>
