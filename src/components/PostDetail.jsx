@@ -1,4 +1,4 @@
-import { useParams, useOutletContext } from "react-router";
+import { useParams, useOutletContext, Link } from "react-router";
 import { useState, useEffect } from "react";
 import CommentForm from "./CommentForm";
 
@@ -6,7 +6,7 @@ const leaveAComment = (user, id, content, comments, setComments) => {
   fetch(`/api/comments/${id}`, {
     method: "POST",
     headers: {
-      "Authorization": `Bearer ${user.token}`,
+      Authorization: `Bearer ${user.token}`,
     },
     body: new URLSearchParams({
       content: content,
@@ -73,9 +73,11 @@ const PostDetail = () => {
         <>
           <h3 className="mt-5">Tags</h3>
           {tags.map((t) => (
-            <span className="badge rounded-pill text-bg-primary me-2 mt-2">
-              {t.name}
-            </span>
+            <Link to={`/tags/${t.id}`}>
+              <span className="badge rounded-pill text-bg-primary me-2 mt-2">
+                {t.name}
+              </span>
+            </Link>
           ))}
         </>
       ) : (

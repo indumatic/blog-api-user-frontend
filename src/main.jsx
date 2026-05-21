@@ -9,6 +9,7 @@ import PostList from './components/PostList.jsx'
 import PostDetail from './components/PostDetail.jsx'
 import LogIn from './components/LogIn.jsx'
 import LogOut from './components/LogOut.jsx'
+import TaggedPosts from './components/TaggedPosts.jsx'
 
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>
@@ -18,6 +19,7 @@ createRoot(document.getElementById('root')).render(
         <Route path='posts/:id' element={<PostDetail />} />
         <Route path='log-in' element={<LogIn />} />
         <Route path='log-out' element={<LogOut />} />
+        <Route path='tags/:id' element={<TaggedPosts />} />
       </Route>
     </Routes>
   </BrowserRouter>
