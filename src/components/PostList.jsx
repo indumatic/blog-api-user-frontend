@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router";
+import { Link, useOutletContext } from "react-router";
 
 const Post = ({ title, abstract, id }) => (
   <div className="mt-2 card">
@@ -14,12 +14,19 @@ const Post = ({ title, abstract, id }) => (
 
 const PostList = () => {
   const [posts, setPosts] = useState(null);
+  const { user } = useOutletContext();
+  
+  const headers = user && user.token
+    ? {Authorization: `Bearer ${user.token}`}
+    : {}
 
   useEffect(() => {
-    fetch("/api/posts")
+    fetch("/api/posts", {
+      headers: headers,
+    })
       .then((res) => res.json())
       .then((res) => setPosts(res));
-  }, []);
+  }, [user]);
 
   return (
     <>

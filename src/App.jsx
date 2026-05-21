@@ -12,7 +12,10 @@ const App = () => {
           <h1 className="my-4">Blog api user frontend</h1>
         </Link>
         {user ? (
-          <Link to="log-out">Log out</Link>
+          <div>
+            <span className="me-4">{user.username}</span>
+            <Link to="log-out">Log out</Link>
+          </div>
         ) : (
           <Link to="log-in">Log in</Link>
         )}
