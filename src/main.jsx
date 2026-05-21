@@ -1,18 +1,23 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import App from './App.jsx'
-import { BrowserRouter, Routes, Route } from 'react-router'
-import PostDetail from './components/PostDetail.jsx'
 import './scss/styles.scss'
 import * as bootstrap from 'bootstrap'
+import { BrowserRouter, Routes, Route } from 'react-router'
+import App from './App.jsx'
+import PostList from './components/PostList.jsx'
+import PostDetail from './components/PostDetail.jsx'
+import LogIn from './components/LogIn.jsx'
+import LogOut from './components/LogOut.jsx'
 
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>
     <Routes>
-      <Route index element={<App />} />
-      <Route path='posts' >
-        <Route path=':id' element={<PostDetail />} />
+      <Route element={<App />}>
+        <Route index element={<PostList />}/>
+        <Route path='posts/:id' element={<PostDetail />} />
+        <Route path='log-in' element={<LogIn />} />
+        <Route path='log-out' element={<LogOut />} />
       </Route>
     </Routes>
   </BrowserRouter>
